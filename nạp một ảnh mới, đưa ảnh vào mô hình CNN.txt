@@ -1,0 +1,15 @@
+from keras.utils import load_img
+import numpy as np
+import matplotlib.pyplot as plt
+
+path ="/content/drive/MyDrive/Đặng Nhật duy Thái_31251025729/z7864210690463_15b30bfe5add9db1a56b771f87f06532.jpg"
+img = load_img(path, target_size=(200, 200))
+plt.imshow(img)
+plt.show()
+img = np.array(img)
+img = img / 255.0
+img = img.reshape(1, 200, 200, 3)
+prediction=np.argmax(model.predict(img))
+class_labels = {v: k for k, v in train_generator.class_indices.items()}
+person_name = class_labels[prediction]
+print(f"Người dự đoán: {person_name}")
